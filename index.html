@@ -40,7 +40,7 @@ html{overscroll-behavior-y:contain}
 #add button:disabled{opacity:.45}
 </style>
 <header><div id="pull"><svg viewBox="0 0 24 24" fill="none" stroke="#ffae45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg><span role="status"></span></div><div class="in">
-<div id="tp"><h1>Einkaufsliste</h1><span>Version 2.5</span></div>
+<div id="tp"><h1>Einkaufsliste</h1><span id="ver">Version 2.6</span></div>
 <button id="mk" type="button" aria-haspopup="dialog"><svg id="lg" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#fff"/><path d="M8 13h5.500l1.700 5" fill="none" stroke="#00713a" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.200 18h33.300a1.600 1.600 0 0 1 1.550 2l-3.600 14.300a2.400 2.400 0 0 1-2.300 1.800H20.600a2.400 2.400 0 0 1-2.330-1.830z" fill="#00713a"/><path d="M25.500 22.500l1.200 9M33 22.500v9M40.500 22.500l-1.200 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M19.500 36l-2.300 4.600h25.300" fill="none" stroke="#00713a" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="46" r="3.300" fill="#f7941d"/><circle cx="39" cy="46" r="3.300" fill="#f7941d"/></svg><span class="nw"><span class="big" id="mn">Globus</span><small id="mp">PLZ 68753</small></span><b>Wechseln</b></button>
 <form id="add" autocomplete="off"><input id="nm" aria-label="Artikel" placeholder="Was fehlt?" maxlength="80" enterkeyhint="done"><input id="qt" aria-label="Menge" placeholder="Menge" maxlength="20"><button class="main" id="go" aria-label="Hinzufügen">+</button></form>
 <div id="sg" role="group" aria-label="Stockwerk für neue Artikel"><button type="button" data-v="">Automatisch</button><button type="button" data-v="Oben">Oben</button><button type="button" data-v="Unten">Unten</button></div>
@@ -270,10 +270,18 @@ function drawMarkets(){const box=$('ml');box.textContent='';
 function editMarket(m){mediting=m;$('t3').textContent=m?'Markt ändern':'Neuer Markt';$('kn').value=m?m.name:'';$('kp').value=m?m.plz:'68753';$('k2').checked=!!m&&two(m);$('kd').hidden=!m||m.id==='globus';$('dk').showModal()}
 function editItem(it){editing=it;$('en').value=it.name;$('eq').value=it.qty||'';const s=$('em');s.textContent='';for(const m of markets()){const o=el('option','',m.name);o.value=m.id;s.append(o)}s.value=it.market;const k=$('ec');k.textContent='';for(const c of NAMES){const o=el('option','',c);o.value=c;k.append(o)}k.value=cat(it);const mm=markets().find(x=>x.id===it.market);$('efw').hidden=!two(mm);$('ef').value=flo(it,mm);k.onchange=()=>$('ef').value=dfl(k.value,mm);$('de').showModal()}
 
+// Gibt es online eine neuere App-Version (version.txt), lädt sich die Seite selbst neu.
+const MINE=$('ver').textContent.replace(/[^0-9.]/g,'');
+async function newer(){try{const q=await fetch('version.txt',{cache:'no-store'});if(!q.ok)return false;const v=(await q.text()).trim();if(!/^[0-9.]+$/.test(v)||v===MINE)return false;
+  let last='';try{last=sessionStorage.getItem('einkauf-neu')||''}catch{}const[lv,lt]=last.split('|');if(lv===v&&Date.now()-lt<60000)return false; // nicht im Kreis laden
+  try{sessionStorage.setItem('einkauf-neu',v+'|'+Date.now())}catch{}return true}catch{return false}}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&window.EINKAUF?.key&&!document.querySelector('dialog[open]')&&!$('nm').value&&!busy&&await newer())location.reload()});
+
 // Nach unten ziehen: aktuellen Stand holen
 {const p=$('pull'),t=p.lastChild,ic=p.firstChild,MAX=70;let S=null,h=0,run=false;
  const size=(v,anim)=>{p.classList.toggle('go',!!anim);p.style.height=v+'px'};
  const refresh=async()=>{run=true;p.classList.add('sp');t.textContent='Wird aktualisiert …';size(54,true);let msg;
+  if(await newer()){t.textContent='Neue Version wird geladen …';setTimeout(()=>location.reload(),500);return}
   if(!db){location.reload();return}
   try{const late=new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),10000));
    const [a,b]=await Promise.race([Promise.all([db.collection('items').get(),db.collection('markets').get()]),late]);
