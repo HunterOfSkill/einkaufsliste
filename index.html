@@ -40,7 +40,7 @@ html{overscroll-behavior-y:contain}
 #add button:disabled{opacity:.45}
 </style>
 <header><div id="pull"><svg viewBox="0 0 24 24" fill="none" stroke="#ffae45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg><span role="status"></span></div><div class="in">
-<div id="tp"><h1>Einkaufsliste</h1><span>Version 2.2</span></div>
+<div id="tp"><h1>Einkaufsliste</h1><span>Version 2.3</span></div>
 <button id="mk" type="button" aria-haspopup="dialog"><svg id="lg" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#fff"/><path d="M8 13h5.500l1.700 5" fill="none" stroke="#00713a" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.200 18h33.300a1.600 1.600 0 0 1 1.550 2l-3.600 14.300a2.400 2.400 0 0 1-2.300 1.800H20.600a2.400 2.400 0 0 1-2.330-1.830z" fill="#00713a"/><path d="M25.500 22.500l1.200 9M33 22.500v9M40.500 22.500l-1.200 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M19.500 36l-2.300 4.600h25.300" fill="none" stroke="#00713a" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="46" r="3.300" fill="#f7941d"/><circle cx="39" cy="46" r="3.300" fill="#f7941d"/></svg><span class="nw"><span class="big" id="mn">Globus</span><small id="mp">PLZ 68753</small></span><b>Wechseln</b></button>
 <form id="add" autocomplete="off"><input id="nm" aria-label="Artikel" placeholder="Was fehlt?" maxlength="80" enterkeyhint="done"><input id="qt" aria-label="Menge" placeholder="Menge" maxlength="20"><button class="main" id="go" aria-label="Hinzufügen">+</button></form>
 <div id="sg" role="group" aria-label="Stockwerk für neue Artikel"><button type="button" data-v="">Automatisch</button><button type="button" data-v="Oben">Oben</button><button type="button" data-v="Unten">Unten</button></div>
@@ -61,7 +61,7 @@ html{overscroll-behavior-y:contain}
 .ck{display:grid;place-items:center start;min-height:56px;padding:0}
 .ck i{width:30px;height:30px;border:2.5px solid var(--gt);border-radius:50%;display:grid;place-items:center}
 .ck svg{width:18px;opacity:0}
-.done .ck i{background:var(--g);border-color:var(--g)}.done .ck svg{opacity:1}#list .done .tx span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}#list .done .tx em,#list .done .by{opacity:.5}#clr{display:block;width:100%;margin-top:20px;min-height:52px;background:var(--or);color:var(--on);border-radius:10px;font-weight:600;font-size:18px}
+.done .ck i{background:var(--g);border-color:var(--g)}.done .ck svg{opacity:1}#list .done .tx span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}#list .done .tx em,#list .done .by{opacity:.5}#clr{min-height:46px;padding:0 18px;background:var(--or);color:var(--on);border-radius:99px;font-weight:600}#clr.no{background:var(--card);color:var(--mute);box-shadow:0 1px 3px #0002}#hint{flex-basis:100%;margin-top:8px}
 .tx{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;font-size:19px;font-weight:500}
 .tx span{flex:1;overflow-wrap:anywhere}.tx em{font-style:normal;font-size:16px;font-weight:600;background:var(--tint);color:var(--gt);border-radius:99px;padding:2px 12px;max-width:45%;overflow-wrap:anywhere}
 #list .by{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--or);color:#262b2d}#list .by.V{background:var(--g);color:#fff}
@@ -75,11 +75,10 @@ html{overscroll-behavior-y:contain}
 </style>
 <main class="in">
 <p id="st" role="status" hidden></p>
-<div id="wb"><button id="way" type="button">Laufweg ändern</button><span id="hint" hidden>Halten und ziehen zum Verschieben</span></div>
+<div id="wb"><button id="way" type="button">Laufweg ändern</button><button id="clr" type="button" hidden>Liste aufräumen</button><span id="hint" hidden>Halten und ziehen zum Verschieben</span></div>
 <div id="list"></div>
-<button id="clr" type="button" hidden></button>
 <div id="empty" hidden><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="104" cy="140" rx="78" ry="7" fill="var(--line)"/><path d="M12 22h22l10 22" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 40h146l-18 62H60z" fill="#f7941d"/><path d="M150 40h36l-18 62h-30z" fill="#d97a08"/><path d="M76 40l8 62M112 40v62M148 40l-8 62M47 60h133M53 81h121" stroke="#1b1a16" stroke-width="3"/><path d="M60 102l-6 16h112" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="130" r="10" fill="#00713a"/><circle cx="150" cy="130" r="10" fill="#00713a"/></svg><h2 id="eh">Nichts offen</h2><p id="ep"></p></div>
-<section id="qk" hidden><div id="qt2"><h2>Schnellauswahl</h2><button id="qe" type="button" aria-pressed="false">Aufräumen</button></div><div id="ql"></div></section>
+<section id="qk" hidden><div id="qt2"><h2>Schnellauswahl</h2><button id="qe" type="button" aria-pressed="false">Vorschläge ändern</button></div><div id="ql"></div></section>
 </main>
 
 <style>
@@ -187,8 +186,8 @@ function addItem(name,qty,fl=''){
   save('items/'+(o?o.id:newId()),clean({name,qty:qty||(o&&!o.done?o.qty:''),fl:fl||o?.fl,cat:(o||all().find(i=>i.cat&&low(i.name)===low(name)))?.cat||'',by:me,market:cur,at:o?.vis?o.at:Date.now()}))}
 
 function check(it){if(ro)return toast('');save('items/'+it.id,clean({...it,done:!it.done,vis:!it.done}))}
-$('clr').onclick=()=>{const g=struck(cur);if(!g.length)return;for(const i of g)save('items/'+i.id,clean({...i,vis:false}));
-  toast(g.length===1?'1 Artikel gelöscht':g.length+' Artikel gelöscht',()=>{for(const i of g)save('items/'+i.id,clean(i))})};
+$('clr').onclick=()=>{const g=struck(cur);if(!g.length)return toast('Noch nichts durchgestrichen');for(const i of g)save('items/'+i.id,clean({...i,vis:false}));
+  toast(g.length===1?'Aufgeräumt: 1 Artikel entfernt':'Aufgeräumt: '+g.length+' Artikel entfernt',()=>{for(const i of g)save('items/'+i.id,clean(i))})};
 
 function toast(t,fn){if(ro){t='Nur ansehen: Es wurde nichts geändert.';fn=null}undo=fn||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo&&undo();undo=null};
@@ -212,7 +211,7 @@ function render(){
       if(it.done)li.className='done';b.setAttribute('aria-label',it.done?it.name+' wieder auf die Liste':it.name+' abhaken');b.innerHTML='<i><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
       t.append(el('span','',it.name));if(it.qty)t.append(el('em','',it.qty));if(it.by==='T'||it.by==='V'){const w=el('b','by '+it.by,it.by);w.title='Eingetragen oder geändert von '+it.by;t.append(w)}t.title='Ändern';
       b.onclick=()=>check(it);t.onclick=()=>editItem(it);li.append(b,t);ul.append(li)}}}
-  {const k=struck(cur).length;$('clr').hidden=!k;$('clr').textContent='Durchgestrichenes löschen ('+k+')'}
+  {const k=struck(cur).length;$('clr').hidden=!L.length;$('clr').className=k?'':'no';$('clr').textContent=k?'Liste aufräumen ('+k+')':'Liste aufräumen'}
   $('empty').hidden=!!L.length;$('hint').hidden=!L.length;
   $('ep').textContent='Deine Liste für '+m.name+' ist leer. Tippe oben ein, was du brauchst.';
   drawQuick(m,ri);
@@ -224,7 +223,7 @@ function drawQuick(m,ri){
   const Q=new Map();for(const i of all())if(i.market===m.id){const k=low(i.name),o=Q.get(k);if(!o||o.done&&(!i.done||i.vis&&!o.vis))Q.set(k,i)}
   const hid=noq(m);for(const n of STAPLES)if(!Q.has(low(n))&&!hid.includes(low(n)))Q.set(low(n),{name:n,done:true,tip:true});
   const l=[...Q.values()].sort((a,b)=>ri(a)-ri(b)||a.name.localeCompare(b.name,'de')),box=$('ql');box.textContent='';
-  $('qe').textContent=tidy?'Fertig':'Aufräumen';$('qe').setAttribute('aria-pressed',tidy);
+  $('qe').textContent=tidy?'Fertig':'Vorschläge ändern';$('qe').setAttribute('aria-pressed',tidy);
   for(const[fl,gs]of groups(m,l.filter(i=>!tidy||i.done&&!i.vis))){if(fl&&gs.length)box.append(el('h3','',fl));
    for(const[c,g]of gs){
     const d=el('div');box.append(el('h4','',c),d);
