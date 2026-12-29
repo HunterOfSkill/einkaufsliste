@@ -40,10 +40,10 @@ html{overscroll-behavior-y:contain}
 #add button:disabled{opacity:.45}
 </style>
 <header><div id="pull"><svg viewBox="0 0 24 24" fill="none" stroke="#ffae45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg><span role="status"></span></div><div class="in">
-<div id="tp"><h1>Einkaufsliste</h1><span>Version 2.1</span></div>
+<div id="tp"><h1>Einkaufsliste</h1><span>Version 2.2</span></div>
 <button id="mk" type="button" aria-haspopup="dialog"><svg id="lg" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#fff"/><path d="M8 13h5.500l1.700 5" fill="none" stroke="#00713a" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.200 18h33.300a1.600 1.600 0 0 1 1.550 2l-3.600 14.300a2.400 2.400 0 0 1-2.300 1.800H20.600a2.400 2.400 0 0 1-2.330-1.830z" fill="#00713a"/><path d="M25.500 22.500l1.200 9M33 22.500v9M40.500 22.500l-1.200 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M19.500 36l-2.300 4.600h25.300" fill="none" stroke="#00713a" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="46" r="3.300" fill="#f7941d"/><circle cx="39" cy="46" r="3.300" fill="#f7941d"/></svg><span class="nw"><span class="big" id="mn">Globus</span><small id="mp">PLZ 68753</small></span><b>Wechseln</b></button>
 <form id="add" autocomplete="off"><input id="nm" aria-label="Artikel" placeholder="Was fehlt?" maxlength="80" enterkeyhint="done"><input id="qt" aria-label="Menge" placeholder="Menge" maxlength="20"><button class="main" id="go" aria-label="Hinzufügen">+</button></form>
-<div id="sg" role="group" aria-label="Stockwerk für neue Artikel"><button type="button" data-v="">Automatisch</button><button type="button" data-v="Unten">Unten</button><button type="button" data-v="Oben">Oben</button></div>
+<div id="sg" role="group" aria-label="Stockwerk für neue Artikel"><button type="button" data-v="">Automatisch</button><button type="button" data-v="Oben">Oben</button><button type="button" data-v="Unten">Unten</button></div>
 </div><svg id="aw" aria-hidden="true"><defs><pattern id="pw" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 0h30v14a15 15 0 0 1-30 0z" fill="#f7941d"/><path d="M30 0h30v14a15 15 0 0 1-30 0z" fill="#fff"/><path d="M0 0h60v5H0z" fill="#262b2d" opacity=".16"/></pattern></defs><rect width="100%" height="30" fill="var(--bg)"/><rect width="100%" height="30" fill="url(#pw)"/></svg></header>
 
 <style>
@@ -61,7 +61,7 @@ html{overscroll-behavior-y:contain}
 .ck{display:grid;place-items:center start;min-height:56px;padding:0}
 .ck i{width:30px;height:30px;border:2.5px solid var(--gt);border-radius:50%;display:grid;place-items:center}
 .ck svg{width:18px;opacity:0}
-.out .ck i{background:var(--g);border-color:var(--g)}.out .ck svg{opacity:1}
+.done .ck i{background:var(--g);border-color:var(--g)}.done .ck svg{opacity:1}#list .done .tx span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}#list .done .tx em,#list .done .by{opacity:.5}#clr{display:block;width:100%;margin-top:20px;min-height:52px;background:var(--or);color:var(--on);border-radius:10px;font-weight:600;font-size:18px}
 .tx{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;font-size:19px;font-weight:500}
 .tx span{flex:1;overflow-wrap:anywhere}.tx em{font-style:normal;font-size:16px;font-weight:600;background:var(--tint);color:var(--gt);border-radius:99px;padding:2px 12px;max-width:45%;overflow-wrap:anywhere}
 #list .by{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--or);color:#262b2d}#list .by.V{background:var(--g);color:#fff}
@@ -77,6 +77,7 @@ html{overscroll-behavior-y:contain}
 <p id="st" role="status" hidden></p>
 <div id="wb"><button id="way" type="button">Laufweg ändern</button><span id="hint" hidden>Halten und ziehen zum Verschieben</span></div>
 <div id="list"></div>
+<button id="clr" type="button" hidden></button>
 <div id="empty" hidden><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="104" cy="140" rx="78" ry="7" fill="var(--line)"/><path d="M12 22h22l10 22" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 40h146l-18 62H60z" fill="#f7941d"/><path d="M150 40h36l-18 62h-30z" fill="#d97a08"/><path d="M76 40l8 62M112 40v62M148 40l-8 62M47 60h133M53 81h121" stroke="#1b1a16" stroke-width="3"/><path d="M60 102l-6 16h112" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="130" r="10" fill="#00713a"/><circle cx="150" cy="130" r="10" fill="#00713a"/></svg><h2 id="eh">Nichts offen</h2><p id="ep"></p></div>
 <section id="qk" hidden><div id="qt2"><h2>Schnellauswahl</h2><button id="qe" type="button" aria-pressed="false">Aufräumen</button></div><div id="ql"></div></section>
 </main>
@@ -163,6 +164,7 @@ const markets=()=>{const o=new Map(BASE.map(([id,name,plz])=>[id,{id,name,plz}])
   return [...o.values()]};
 const all=()=>{const o={...items};for(const p in over){const [c,id]=p.split('/');if(c==='items')o[id]=over[p]}return Object.entries(o).filter(([,v])=>v&&v.name).map(([id,v])=>({...v,id}))};
 const open=m=>all().filter(i=>!i.done&&i.market===m);
+const struck=m=>all().filter(i=>i.done&&i.vis&&i.market===m);
 const status=t=>{$('st').textContent=t||'';$('st').hidden=!t};
 
 // Schreiben: sofort anzeigen, pro Dokument nacheinander speichern, bei Fehler zurücknehmen
@@ -173,22 +175,20 @@ function save(path,data){
    .then(()=>{status('');if(c==='items'&&over[path]===data){if(data)items={...items,[id]:data};else{items={...items};delete items[id]}delete over[path]}})
    .catch(e=>{esc(e);if(over[path]===data)delete over[path];status('Speichern hat nicht geklappt. Bitte Verbindung prüfen und noch einmal versuchen.')}).then(render);
   if(!busy)render()}
-const clean=i=>({name:i.name,qty:i.qty||'',cat:i.cat||'',by:i.by==='T'||i.by==='V'?i.by:'',fl:i.fl==='Oben'||i.fl==='Unten'?i.fl:'',market:i.market,done:!!i.done,at:i.at||Date.now()});
+const clean=i=>({name:i.name,qty:i.qty||'',cat:i.cat||'',by:i.by==='T'||i.by==='V'?i.by:'',fl:i.fl==='Oben'||i.fl==='Unten'?i.fl:'',market:i.market,done:!!i.done,vis:!!(i.done&&i.vis),at:i.at||Date.now()});
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 let pick='';
 function addItem(name,qty,fl=''){
   if(!two(markets().find(m=>m.id===cur)))fl='';
   if(ro)return toast('');name=name.trim();qty=(qty||'').trim();if(!name||!db)return;
-  const same=all().filter(i=>i.market===cur&&i.name.toLowerCase()===name.toLowerCase()),o=same.find(i=>!i.done)||same[0];
+  const same=all().filter(i=>i.market===cur&&i.name.toLowerCase()===name.toLowerCase()),o=same.find(i=>!i.done)||same.find(i=>i.vis)||same[0];
   if(o&&!o.done&&!qty&&(!fl||fl===flo(o,markets().find(m=>m.id===cur)))){toast('„'+o.name+'“ steht schon auf der Liste');return}
-  save('items/'+(o?o.id:newId()),clean({name,qty:qty||(o&&!o.done?o.qty:''),fl:fl||o?.fl,cat:(o||all().find(i=>i.cat&&low(i.name)===low(name)))?.cat||'',by:me,market:cur,at:Date.now()}))}
+  save('items/'+(o?o.id:newId()),clean({name,qty:qty||(o&&!o.done?o.qty:''),fl:fl||o?.fl,cat:(o||all().find(i=>i.cat&&low(i.name)===low(name)))?.cat||'',by:me,market:cur,at:o?.vis?o.at:Date.now()}))}
 
-function check(it,li){
-  if(li.classList.contains('out'))return;if(ro)return toast('');li.classList.add('out');busy++;
-  save('items/'+it.id,clean({...it,done:true,at:Date.now()}));
-  toast('„'+it.name+'“ erledigt',()=>save('items/'+it.id,clean({...it,done:false})));
-  setTimeout(()=>{busy--;render()},300)}
+function check(it){if(ro)return toast('');save('items/'+it.id,clean({...it,done:!it.done,vis:!it.done}))}
+$('clr').onclick=()=>{const g=struck(cur);if(!g.length)return;for(const i of g)save('items/'+i.id,clean({...i,vis:false}));
+  toast(g.length===1?'1 Artikel gelöscht':g.length+' Artikel gelöscht',()=>{for(const i of g)save('items/'+i.id,clean(i))})};
 
 function toast(t,fn){if(ro){t='Nur ansehen: Es wurde nichts geändert.';fn=null}undo=fn||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo&&undo();undo=null};
@@ -198,20 +198,21 @@ function render(){
   const ms=markets();if(!ms.some(m=>m.id===cur))cur=(ms[0]||{}).id;
   const m=ms.find(x=>x.id===cur)||{name:'',plz:''};
   $('mn').textContent=m.name;$('mp').textContent=m.plz?'PLZ '+m.plz:'Keine Postleitzahl';
-  $('sg').hidden=!two(m);for(const b of $('sg').children)b.setAttribute('aria-pressed',b.dataset.v===pick);
+  $('sg').hidden=!two(m);{const g=$('sg'),u=g.querySelector('[data-v=Unten]'),o=g.querySelector('[data-v=Oben]');if(m.upFirst?o.nextSibling!==u:u.nextSibling!==o)m.upFirst?g.append(o,u):g.append(u,o)}for(const b of $('sg').children)b.setAttribute('aria-pressed',b.dataset.v===pick);
   $('go').disabled=!db||ro;$('way').hidden=!db||!ready;
   if(!ready)return;
   const R=new Map(rank(m).map((n,i)=>[n,i])),ri=i=>R.get(low(i.name))??1e9;
-  const L=open(cur).sort((a,b)=>ri(a)-ri(b)||(a.at||0)-(b.at||0)),box=$('list');box.textContent='';
-  for(const[fl,gs]of groups(m,L)){const n=gs.reduce((a,x)=>a+x[1].length,0);
+  const L=[...open(cur),...struck(cur)].sort((a,b)=>ri(a)-ri(b)||(a.at||0)-(b.at||0)),box=$('list');box.textContent='';
+  for(const[fl,gs]of groups(m,L)){const n=gs.reduce((a,x)=>a+x[1].length,0),o=gs.reduce((a,x)=>a+x[1].filter(i=>!i.done).length,0);
    if(!L.length||!fl&&!n)continue;const fs=el('div','fs');fs.dataset.f=fl;box.append(fs);
-   if(fl){const h=el('h2','fl',fl);h.append(el('span','',n+' offen'));fs.append(h);if(!n)fs.append(el('p','nf','Noch nichts für '+fl.toLowerCase()+' eingetragen.'),el('ul','dz'))}
+   if(fl){const h=el('h2','fl',fl);h.append(el('span','',n&&!o?'Alles erledigt':o+' offen'));fs.append(h);if(!n)fs.append(el('p','nf','Noch nichts für '+fl.toLowerCase()+' eingetragen.'),el('ul','dz'))}
    for(const[c,g]of gs){
     const ul=el('ul'),dp=el('section','dp');dp.dataset.c=c;dp.append(el(fl?'h3':'h2','',c),ul);fs.append(dp);
     for(const it of g){const li=el('li');li.dataset.id=it.id;const b=el('button','ck'),t=el('button','tx');
-      b.setAttribute('aria-label',it.name+' abhaken');b.innerHTML='<i><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+      if(it.done)li.className='done';b.setAttribute('aria-label',it.done?it.name+' wieder auf die Liste':it.name+' abhaken');b.innerHTML='<i><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
       t.append(el('span','',it.name));if(it.qty)t.append(el('em','',it.qty));if(it.by==='T'||it.by==='V'){const w=el('b','by '+it.by,it.by);w.title='Eingetragen oder geändert von '+it.by;t.append(w)}t.title='Ändern';
-      b.onclick=()=>check(it,li);t.onclick=()=>editItem(it);li.append(b,t);ul.append(li)}}}
+      b.onclick=()=>check(it);t.onclick=()=>editItem(it);li.append(b,t);ul.append(li)}}}
+  {const k=struck(cur).length;$('clr').hidden=!k;$('clr').textContent='Durchgestrichenes löschen ('+k+')'}
   $('empty').hidden=!!L.length;$('hint').hidden=!L.length;
   $('ep').textContent='Deine Liste für '+m.name+' ist leer. Tippe oben ein, was du brauchst.';
   drawQuick(m,ri);
@@ -220,18 +221,18 @@ function render(){
 // Schnellauswahl: alles je Eingetragene dieses Markts plus Vorschläge, in Laufweg-Reihenfolge
 let tidy=false;
 function drawQuick(m,ri){
-  const Q=new Map();for(const i of all())if(i.market===m.id){const k=low(i.name),o=Q.get(k);if(!o||o.done&&!i.done)Q.set(k,i)}
+  const Q=new Map();for(const i of all())if(i.market===m.id){const k=low(i.name),o=Q.get(k);if(!o||o.done&&(!i.done||i.vis&&!o.vis))Q.set(k,i)}
   const hid=noq(m);for(const n of STAPLES)if(!Q.has(low(n))&&!hid.includes(low(n)))Q.set(low(n),{name:n,done:true,tip:true});
   const l=[...Q.values()].sort((a,b)=>ri(a)-ri(b)||a.name.localeCompare(b.name,'de')),box=$('ql');box.textContent='';
   $('qe').textContent=tidy?'Fertig':'Aufräumen';$('qe').setAttribute('aria-pressed',tidy);
-  for(const[fl,gs]of groups(m,l.filter(i=>!tidy||i.done))){if(fl&&gs.length)box.append(el('h3','',fl));
+  for(const[fl,gs]of groups(m,l.filter(i=>!tidy||i.done&&!i.vis))){if(fl&&gs.length)box.append(el('h3','',fl));
    for(const[c,g]of gs){
     const d=el('div');box.append(el('h4','',c),d);
     for(const it of g){const b=el('button',tidy?'rm':it.done?'':'has',tidy?it.name+' ×':it.done?it.name:'✓ '+it.name);b.type='button';
      if(tidy)b.setAttribute('aria-label',it.name+' aus der Schnellauswahl entfernen');else if(!it.done)b.setAttribute('aria-label',it.name+' steht auf der Liste');
      b.onclick=()=>tidy?forget(m,it):addItem(it.name);d.append(b)}}}
   $('qk').hidden=!db||!l.length&&!tidy}
-function forget(m,it){const k=low(it.name),old=mdoc(m),gone=all().filter(i=>i.market===m.id&&i.done&&low(i.name)===k),tip=STAPLES.some(n=>low(n)===k);
+function forget(m,it){const k=low(it.name),old=mdoc(m),gone=all().filter(i=>i.market===m.id&&i.done&&!i.vis&&low(i.name)===k),tip=STAPLES.some(n=>low(n)===k);
   for(const i of gone)save('items/'+i.id,null);
   if(tip)save('markets/'+m.id,{...old,noq:[...new Set([...noq(m),k])]});
   toast('„'+it.name+'“ entfernt',()=>{for(const i of gone)save('items/'+i.id,clean(i));if(tip)save('markets/'+m.id,old)})}
